@@ -1,0 +1,12 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MI50FanControl", "src\MI50FanControl\MI50FanControl.csproj", "{7A9A1F75-2D91-4B62-A6B4-3C6D6F2E5B11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MI50FanControl.Installer", "src\MI50FanControl.Installer\MI50FanControl.Installer.csproj", "{29D219C0-0D45-4C6C-B3E2-DA81E6A1AB11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MI50FanControl.Uninstall", "src\MI50FanControl.Uninstall\MI50FanControl.Uninstall.csproj", "{4C39FBDD-5C67-4A34-A65C-58D191D89C31}"
+EndProject
+Global
+EndGlobal

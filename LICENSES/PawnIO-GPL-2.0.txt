@@ -1,0 +1,3 @@
+Third-party license text supplied by PawnIO.
+Full license: GNU General Public License version 2.0.
+This placeholder is not the upstream full license; refer to the upstream PawnIO project for the authoritative text.

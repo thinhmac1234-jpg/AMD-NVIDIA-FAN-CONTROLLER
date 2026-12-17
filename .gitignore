@@ -1,0 +1,11 @@
+# Visual Studio / .NET build output
+.vs/
+**/bin/
+**/obj/
+artifacts/
+*.user
+*.suo
+
+# Generated installer payload and downloaded third-party installer
+src/MI50FanControl.Installer/app_payload.zip
+src/MI50FanControl.Installer/PawnIO_setup.exe

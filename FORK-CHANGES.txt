@@ -1,0 +1,18 @@
+AMD/NVIDIA FAN CONTROLLER - FORK PATCH NOTES
+Maintainer: Quoc Thinh
+
+UI updates
+- Installer and uninstaller branding updated to AMD/NVIDIA FAN CONTROLLER.
+- Desktop, Start Menu and Windows Apps & Features display names updated.
+
+Uninstaller fix
+- The uninstaller copies its apphost and .NET companion files into a unique TEMP directory before removing the installation directory.
+- Build validation checks the required uninstaller companion files.
+
+Repository hygiene
+- Build outputs and generated payloads are excluded.
+- Legacy SpeedFan binaries are not redistributed because explicit redistribution permission was not established.
+- Existing SuperIO source retains legacy SpeedFan interop; a replacement backend and Windows hardware validation remain outstanding.
+
+Build validation
+- A native Windows WPF build and physical hardware test have not been run in this environment.
