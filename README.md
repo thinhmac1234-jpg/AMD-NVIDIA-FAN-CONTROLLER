@@ -110,6 +110,42 @@ Khả năng đọc telemetry và khả năng điều khiển fan header là hai 
 4. Không vượt quá giới hạn dòng điện của header; sử dụng hub hoặc nguồn cấp riêng phù hợp khi cần.
 5. Sau khi kết nối, kiểm tra chiều quay và RPM của quạt trước khi chạy tải GPU nặng.
 
+## Hướng dẫn cài đặt trên Windows
+
+### Tải bộ cài
+
+Khi bản phát hành được công bố, tải file **`AMD.NVIDIAFanControl_Setup.exe`** trong mục Assets tại trang [GitHub Releases](https://github.com/thinhmac1234-jpg/AMD-NVIDIA-FAN-CONTROLLER/releases).
+
+### Yêu cầu trước khi cài
+
+- Windows 10 hoặc Windows 11 64-bit.
+- **.NET 8 Desktop Runtime (x64)**. Đây là Desktop Runtime, không phải .NET SDK hay ASP.NET Runtime. [Tải .NET 8 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
+- Quyền Administrator để cài đặt ứng dụng và driver PawnIO.
+
+### Các bước cài đặt
+
+1. Tải `AMD.NVIDIAFanControl_Setup.exe` từ mục Assets của bản phát hành.
+2. Nhấp chuột phải vào file Setup và chọn **Run as administrator**.
+3. Nếu trình cài đặt báo chưa có .NET 8 Desktop Runtime (x64), nhấn nút tải .NET, cài runtime từ Microsoft rồi quay lại nhấn **Kiểm tra lại (Re-check)**.
+4. Chọn thư mục cài đặt, tùy chọn tạo shortcut ngoài Desktop và khởi động cùng Windows nếu cần, sau đó nhấn **Cài đặt ngay (Install)**.
+5. Trình cài đặt giải nén ứng dụng và kiểm tra PawnIO. Nếu máy chưa có PawnIO từ phiên bản 2.0 trở lên, bộ cài sẽ chạy PawnIO Setup 2.2.0 đã được nhúng và kiểm tra SHA-256 trước khi cài.
+6. Nếu Windows thông báo cần khởi động lại để nạp PawnIO driver, hãy restart máy trước khi sử dụng chức năng truy cập Super I/O.
+7. Mở ứng dụng, kiểm tra GPU telemetry, Super I/O, fan header và RPM. Trước khi chạy tải GPU nặng, xác nhận quạt thực sự quay và tốc độ thay đổi đúng theo cấu hình.
+
+### Kiểm tra file cài đặt
+
+SHA-256 của file Setup hiện được chuẩn bị cho bản phát hành:
+
+```text
+dcf37a8a65aa93c9e0ed5e35bdc927587c5158aaac96542458af47ed69e60994
+```
+
+### Lưu ý về artifact phát hành hiện tại
+
+File Setup đã được tải lên một **draft release**, nhưng chưa được công bố. Khi kiểm tra nội dung nhúng bên trong, artifact hiện tại có chứa các thành phần SpeedFan cũ (`speedfan.exe`, `speedfan.sys`, `sfextra.dll` và `instspeedfan.exe`). Trong khi đó, [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) ghi rõ repository chưa xác minh được quyền phân phối lại các binary này. Vì vậy, không nên publish hoặc phân phối công khai artifact hiện tại cho đến khi có quyền phân phối được xác nhận hoặc tạo lại bộ cài không chứa các binary chưa được cấp quyền.
+
+> **Lưu ý khi thử nghiệm:** khả năng đọc nhiệt độ GPU không đồng nghĩa với việc đường điều khiển fan header đã hoạt động. Hãy xác minh RPM và phản ứng của quạt trên cấu hình phần cứng thực tế; không dựa vào ứng dụng thay cho cơ chế bảo vệ nhiệt độ của GPU.
+
 ## Tình trạng phát triển và giới hạn hiện tại
 
 > **Lưu ý:** repository hiện là source dành cho phát triển, chưa nên xem là bản phát hành hoàn chỉnh để sử dụng điều khiển quạt trên mọi cấu hình.
