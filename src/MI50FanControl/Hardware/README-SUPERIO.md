@@ -1,0 +1,3 @@
+# SuperIO backend status
+
+This source currently combines LibreHardwareMonitor/direct LPC probing with legacy SpeedFan shared-memory and service interop. The SpeedFan binary engine and driver are deliberately absent from this public repository because redistribution permission was not established. Consequently, the full motherboard fan-control path must not be considered self-contained until a replacement backend is implemented and validated on Windows hardware.

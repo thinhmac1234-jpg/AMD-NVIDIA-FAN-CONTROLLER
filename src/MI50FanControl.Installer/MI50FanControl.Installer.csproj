@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
@@ -13,8 +14,9 @@
     <Version>3.0.0</Version>
     <AssemblyVersion>3.0.0.0</AssemblyVersion>
     <FileVersion>3.0.0.0</FileVersion>
-    <Product>AMD/NVIDIA FAN CONTROLLER Setup</Product>
+    <Product>NVIDIA/AMD FAN CONTROLLER Setup</Product>
   </PropertyGroup>
+
   <ItemGroup>
     <None Remove="app.ico" />
     <None Remove="Assets\**" />
@@ -23,9 +25,13 @@
     <Resource Include="app.ico" />
     <Resource Include="Assets\**" />
     <EmbeddedResource Include="app_payload.zip" />
-    <EmbeddedResource Include="PawnIO_setup.exe" Condition="Exists('PawnIO_setup.exe')" />
+    <EmbeddedResource Include="PawnIO_setup.exe" Condition="Exists('PawnIO_setup.exe')">
+      <LogicalName>MI50FanControl.Installer.PawnIO_setup.exe</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
+
   <Target Name="ValidatePawnIOInstaller" BeforeTargets="PrepareForBuild">
-    <Error Condition="!Exists('PawnIO_setup.exe')" Text="PawnIO_setup.exe is missing. Run build.bat to download and verify the official PawnIO installer." />
+    <Error Condition="!Exists('PawnIO_setup.exe')"
+           Text="PawnIO_setup.exe is missing. Run build.bat from the repository root; it downloads the official PawnIO 2.2.0 installer and verifies its SHA-256 before building." />
   </Target>
 </Project>
